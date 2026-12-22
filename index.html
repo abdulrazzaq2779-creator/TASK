@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f1eee7">
+    <title>DAYZERO — Make It Happen</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="#" class="brand">
+            DAYZERO<span>.</span>
+        </a>
+
+        <div class="profile-card">
+            <div class="avatar">R</div>
+            <div class="profile-info">
+                <strong>My Workspace</strong>
+                <small>PERSONAL EDITION</small>
+            </div>
+            <span class="profile-menu">···</span>
+        </div>
+
+        <div class="side-section">
+            <p class="side-heading">MENU / 01</p>
+
+            <button class="side-link active" data-view="overview">
+                <span class="side-number">01</span>
+                Overview
+                <span class="side-arrow">↗</span>
+            </button>
+
+            <button class="side-link" data-view="tasks">
+                <span class="side-number">02</span>
+                All tasks
+                <span class="side-count" id="sidebarTaskCount">0</span>
+            </button>
+
+            <button class="side-link" data-view="analytics">
+                <span class="side-number">03</span>
+                Analytics
+                <span class="side-arrow">↗</span>
+            </button>
+
+            <button class="side-link" data-view="focus">
+                <span class="side-number">04</span>
+                Focus room
+                <span class="side-arrow">↗</span>
+            </button>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-quote">
+                <span class="quote-mark">“</span>
+                <p>Discipline is choosing what you want most over what you want now.</p>
+                <small>DAILY REMINDER</small>
+            </div>
+
+            <div class="storage-status">
+                <span class="storage-dot"></span>
+                LOCAL STORAGE ACTIVE
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                DAYZERO<span>.</span>
+            </div>
+
+            <div class="topbar-left">
+                <span class="top-label">YOUR PERSONAL OPERATING SYSTEM</span>
+                <span class="top-date" id="headerDate"></span>
+            </div>
+
+            <div class="topbar-right">
+                <span class="day-indicator">
+                    <span></span> SYSTEM ONLINE
+                </span>
+                <div class="top-avatar">R</div>
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW VIEW -->
+        <section class="view active-view" id="overviewView">
+
+            <!-- HERO -->
+            <section class="hero">
+
+                <div class="hero-left">
+                    <p class="eyebrow">
+                        <span class="orange-line"></span>
+                        YOUR DAILY EDITION / <span id="heroDay"></span>
+                    </p>
+
+                    <h1>
+                        Make it<br>
+                        <span>happen.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        You don't need a perfect day.<br>
+                        You need a day that moves you forward.
+                    </p>
+
+                    <button class="primary-button" id="heroAddButton">
+                        ADD A TASK <span>↗</span>
+                    </button>
+                </div>
+
+                <div class="hero-right">
+                    <div class="hero-number">01</div>
+                    <div class="hero-caption">
+                        <span>THE ONLY DAY</span>
+                        <span>YOU CAN CONTROL</span>
+                    </div>
+                    <div class="hero-decoration"></div>
+                </div>
+
+            </section>
+
+
+            <!-- STATS -->
+            <section class="stats-section">
+
+                <div class="section-intro">
+                    <span>01 / PERFORMANCE</span>
+                    <span>YOUR NUMBERS, TODAY</span>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-box">
+                        <span class="stat-index">A</span>
+                        <p>TOTAL TASKS</p>
+                        <h2 id="totalTasks">00</h2>
+                        <small>ON YOUR LIST</small>
+                    </article>
+
+                    <article class="stat-box">
+                        <span class="stat-index">B</span>
+                        <p>COMPLETED</p>
+                        <h2 id="completedTasks">00</h2>
+                        <small>WORK DONE</small>
+                    </article>
+
+                    <article class="stat-box">
+                        <span class="stat-index">C</span>
+                        <p>REMAINING</p>
+                        <h2 id="pendingTasks">00</h2>
+                        <small>STILL IN PROGRESS</small>
+                    </article>
+
+                    <article class="stat-box stat-accent">
+                        <span class="stat-index">D</span>
+                        <p>COMPLETION</p>
+                        <h2 id="completionRate">00%</h2>
+                        <div class="stat-progress">
+                            <div id="statProgressBar"></div>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- MAIN GRID -->
+            <section class="overview-grid">
+
+                <!-- TASK PANEL -->
+                <div class="task-section">
+
+                    <div class="section-title">
+                        <div>
+                            <p class="section-kicker">02 / EXECUTION</p>
+                            <h2>Today's priorities<span class="orange-period">.</span></h2>
+                        </div>
+
+                        <button class="text-button" id="viewAllTasks">
+                            VIEW ALL ↗
+                        </button>
+                    </div>
+
+
+                    <!-- ADD TASK FORM -->
+                    <form id="taskForm" class="task-form">
+
+                        <div class="task-input-wrap">
+                            <span>＋</span>
+                            <input
+                                type="text"
+                                id="taskInput"
+                                placeholder="What needs to get done?"
+                                maxlength="120"
+                                required
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <div class="form-options">
+
+                            <select id="taskPriority" aria-label="Task priority">
+                                <option value="medium">Medium priority</option>
+                                <option value="high">High priority</option>
+                                <option value="low">Low priority</option>
+                            </select>
+
+                            <input
+                                type="date"
+                                id="taskDeadline"
+                                aria-label="Task deadline"
+                            >
+
+                            <button type="submit" class="add-button">
+                                ADD TASK <span>↗</span>
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <!-- FILTERS -->
+                    <div class="task-toolbar">
+
+                        <div class="filter-buttons">
+                            <button class="filter-button active" data-filter="all">All</button>
+                            <button class="filter-button" data-filter="pending">Pending</button>
+                            <button class="filter-button" data-filter="completed">Done</button>
+                        </div>
+
+                        <div class="task-tools">
+                            <input
+                                type="search"
+                                id="searchInput"
+                                placeholder="Search..."
+                                aria-label="Search tasks"
+                            >
+
+                            <select id="sortTasks" aria-label="Sort tasks">
+                                <option value="priority">Priority</option>
+                                <option value="newest">Newest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="deadline">Deadline</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- TASK LIST -->
+                    <div class="task-list" id="taskList"></div>
+
+                    <div class="empty-state" id="emptyState">
+                        <span>✳</span>
+                        <h3>Nothing here. Yet.</h3>
+                        <p>Start with one task. Build momentum from there.</p>
+                    </div>
+
+                    <div class="task-footer">
+                        <span id="taskFooterCount">0 TASKS</span>
+                        <span>PROGRESS OVER PERFECTION.</span>
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT COLUMN -->
+                <aside class="overview-side">
+
+                    <!-- PROGRESS -->
+                    <div class="side-panel progress-panel">
+
+                        <p class="section-kicker">03 / YOUR MOMENTUM</p>
+                        <h3>The bigger picture.</h3>
+
+                        <div class="progress-circle" id="progressCircle">
+                            <div class="circle-content">
+                                <strong id="circlePercentage">0%</strong>
+                                <span>COMPLETE</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-info">
+                            <span>Tasks finished</span>
+                            <strong id="circleCount">0 / 0</strong>
+                        </div>
+
+                        <div class="streak-block">
+                            <div>
+                                <span>CURRENT STREAK</span>
+                                <h2><span id="streakCount">0</span> DAYS</h2>
+                            </div>
+                            <div class="streak-icon">✳</div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- FOCUS -->
+                    <div class="side-panel focus-panel">
+
+                        <p class="section-kicker">04 / DEEP WORK</p>
+                        <h3>Protect your attention.</h3>
+
+                        <div class="focus-time" id="timerDisplay">25:00</div>
+
+                        <p class="focus-status" id="timerStatus">
+                            One session. One priority.
+                        </p>
+
+                        <div class="timer-progress">
+                            <div id="timerProgress"></div>
+                        </div>
+
+                        <div class="timer-actions">
+                            <button id="timerStart">START SESSION ↗</button>
+                            <button id="timerReset" aria-label="Reset timer">↺</button>
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </section>
+
+
+            <!-- WEEKLY OVERVIEW -->
+            <section class="weekly-section">
+
+                <div class="section-title">
+                    <div>
+                        <p class="section-kicker">05 / CONSISTENCY</p>
+                        <h2>Your week in review<span class="orange-period">.</span></h2>
+                    </div>
+
+                    <span class="week-label">LAST 7 DAYS</span>
+                </div>
+
+                <div class="weekly-panel">
+                    <div class="weekly-chart" id="weeklyChart"></div>
+
+                    <div class="weekly-summary">
+                        <span>COMPLETED THIS WEEK</span>
+                        <strong id="weeklyTotal">0</strong>
+                        <small>Tasks finished in the last seven days.</small>
+                    </div>
+                </div>
+
+            </section>
+
+
+        </section>
+
+
+        <!-- TASKS VIEW -->
+        <section class="view secondary-view" id="tasksView">
+
+            <div class="page-heading">
+                <p class="section-kicker">02 / YOUR WORKSPACE</p>
+                <h1>All tasks<span class="orange-period">.</span></h1>
+                <p>Everything you need to move forward, in one place.</p>
+            </div>
+
+            <div class="all-tasks-panel">
+                <div class="all-tasks-header">
+                    <strong>YOUR TASK REGISTER</strong>
+                    <span id="allTaskTotal">0 RECORDS</span>
+                </div>
+                <div id="allTasksList"></div>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS VIEW -->
+        <section class="view secondary-view" id="analyticsView">
+
+            <div class="page-heading">
+                <p class="section-kicker">03 / PERFORMANCE REPORT</p>
+                <h1>Numbers tell<br>the story<span class="orange-period">.</span></h1>
+                <p>Measure consistency. Recognize progress. Keep improving.</p>
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="analytics-card">
+                    <span>ALL-TIME TASKS</span>
+                    <strong id="analyticsTotal">0</strong>
+                </div>
+
+                <div class="analytics-card">
+                    <span>ALL-TIME COMPLETED</span>
+                    <strong id="analyticsCompleted">0</strong>
+                </div>
+
+                <div class="analytics-card">
+                    <span>COMPLETION RATE</span>
+                    <strong id="analyticsRate">0%</strong>
+                </div>
+
+                <div class="analytics-card">
+                    <span>CURRENT STREAK</span>
+                    <strong id="analyticsStreak">0 DAYS</strong>
+                </div>
+
+            </div>
+
+            <div class="analytics-report">
+                <div class="section-title">
+                    <div>
+                        <p class="section-kicker">WEEKLY REPORT</p>
+                        <h2>Seven days of work.</h2>
+                    </div>
+                </div>
+
+                <div id="analyticsChart" class="weekly-chart"></div>
+            </div>
+
+        </section>
+
+
+        <!-- FOCUS VIEW -->
+        <section class="view secondary-view" id="focusView">
+
+            <div class="focus-room">
+
+                <p class="section-kicker">04 / YOUR FOCUS ROOM</p>
+
+                <span class="focus-symbol">✳</span>
+
+                <h1>One thing<br>at a time<span class="orange-period">.</span></h1>
+
+                <p class="focus-room-subtitle">
+                    Remove the noise. Give your attention to what matters.
+                </p>
+
+                <div class="focus-room-clock" id="focusRoomClock">25:00</div>
+
+                <div class="focus-room-progress">
+                    <div id="focusRoomProgress"></div>
+                </div>
+
+                <p id="focusRoomStatus">READY WHEN YOU ARE.</p>
+
+                <div class="focus-room-actions">
+                    <button id="focusRoomStart" class="primary-button">START FOCUS ↗</button>
+                    <button id="focusRoomReset" class="secondary-button">RESET ↺</button>
+                </div>
+
+                <div class="focus-tip">
+                    <span>THE RULE</span>
+                    <p>Close unnecessary tabs. Silence notifications. Finish what you started.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="page-footer">
+            <span>DAYZERO © 2026</span>
+            <span>BUILT WITH INTENTION. <b>✳</b></span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- TASK EDIT MODAL -->
+<div class="modal-overlay" id="editModal" aria-hidden="true">
+
+    <div class="edit-modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+
+        <div class="modal-heading">
+            <div>
+                <p class="section-kicker">TASK MANAGEMENT</p>
+                <h2 id="editTitle">Edit task.</h2>
+            </div>
+            <button id="closeModal" class="close-modal" aria-label="Close">×</button>
+        </div>
+
+        <form id="editForm">
+
+            <label for="editTaskInput">TASK DESCRIPTION</label>
+            <input type="text" id="editTaskInput" maxlength="120" required>
+
+            <label for="editPriority">PRIORITY</label>
+            <select id="editPriority">
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+
+            <label for="editDeadline">DEADLINE</label>
+            <input type="date" id="editDeadline">
+
+            <div class="modal-actions">
+                <button type="button" id="cancelEdit" class="secondary-button">CANCEL</button>
+                <button type="submit" class="primary-button">SAVE CHANGES ↗</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
